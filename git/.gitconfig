@@ -1,0 +1,7 @@
+[user]
+	name = sbundaz
+	email = bondaniniandrea@gmail.com
+[init]
+	defaultBranch = main
+[core]
+	autocrlf = input
