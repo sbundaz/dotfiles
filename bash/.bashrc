@@ -153,3 +153,6 @@ fi
 # Welcome message with colors
 echo -e "\033[1;32mWelcome $USER!\033[0m"
 echo -e "Today is \033[1;34m$(date '+%A, %B %d, %Y - %H:%M')\033[0m"
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
