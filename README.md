@@ -1,16 +1,20 @@
 # dotfiles
 
-This repository contains my configuration files for bash and git, shared between macOS and Linux.
+This repository contains my configuration files for bash, git and Neovim (LazyVim), shared between macOS and Linux.
 
 ## Setup
 
-Clone the repository anywhere and run the bootstrap script. It symlinks `.bashrc`, `.bash_aliases`, `.bash_logout` and `.gitconfig` into `~` and overwrites existing files, so back them up first if needed.
+Clone the repository anywhere and run the bootstrap script. It symlinks `.bashrc`, `.bash_aliases`, `.bash_logout`, `.gitconfig` and `~/.config/nvim` into place. Files or folders already there are moved to `~/.dotfiles-backup-<timestamp>/` first, and running the script again is safe.
 
 ```bash
 ./bootstrap.sh
 ```
 
-Anything that depends on the machine (identities, SSH keys) is kept out of the repository.
+Because the targets are symlinks, editing a file in the repository or in `~` is the same thing: commit and push from the repository to sync. Anything that depends on the machine (identities, SSH keys) is kept out of the repository.
+
+## Neovim
+
+The configuration in `nvim/` is LazyVim. Neovim and `git` must be installed; plugins are installed on first launch. `lazy-lock.json` and `lazyvim.json` are rewritten by plugin updates and `:LazyExtras`, so commit them when they change to keep machines in sync.
 
 ## Personal laptop (Linux)
 
