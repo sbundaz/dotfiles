@@ -1,9 +1,9 @@
 #!/bin/bash
 
-# Symlinks cration
-# --- bash ---
-ln -sf ~/repo/public/dotfiles/bash/.bashrc ~/.bashrc
-ln -sf ~/repo/public/dotfiles/bash/.bash_aliases ~/.bash_aliases
-ln -sf ~/repo/public/dotfiles/bash/.bash_logout ~/.bash_logout
-# --- git ---
-ln -sf ~/repo/public/dotfiles/git/.gitconfig ~/.gitconfig
+DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+ln -sf "$DOTFILES_DIR/bash/.bashrc" ~/.bashrc
+ln -sf "$DOTFILES_DIR/bash/.bash_aliases" ~/.bash_aliases
+ln -sf "$DOTFILES_DIR/bash/.bash_logout" ~/.bash_logout
+
+ln -sf "$DOTFILES_DIR/git/.gitconfig" ~/.gitconfig

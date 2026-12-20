@@ -5,3 +5,11 @@
 	defaultBranch = main
 [core]
 	autocrlf = input
+[includeIf "gitdir:~/work/"]
+	path = ~/.gitconfig-work
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !gh auth git-credential
