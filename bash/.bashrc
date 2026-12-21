@@ -134,6 +134,7 @@ export PROMPT_COMMAND="history -a; history -n; ${PROMPT_COMMAND}"
 # --- fzf (Ctrl-R history, Ctrl-T files, Alt-C directories) ---
 if command -v fzf >/dev/null 2>&1; then
     eval "$(fzf --bash)"
+    export FZF_CTRL_T_OPTS="--preview 'bat --color=always --line-range :200 {}'"
 fi
 
 # --- Git prompt ---
