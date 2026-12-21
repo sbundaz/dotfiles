@@ -16,7 +16,7 @@ esac
 # --- History ---
 # Skip duplicate commands and commands starting with a space, append to the
 # history file instead of overwriting it, and keep a short in-memory history.
-# The HSTR block below overrides the sizes with larger values.
+# The History size block below overrides the sizes with larger values.
 HISTCONTROL=ignoreboth
 shopt -s histappend
 HISTSIZE=1000
@@ -125,22 +125,16 @@ if [ "$(uname -s)" = "Darwin" ]; then
     unset git_completion
 fi
 
-# --- HSTR (history search) ---
-# Replace Ctrl-R with hstr, a searchable history browser, and enlarge the history.
-# Also share history between open terminals by syncing it before every prompt.
-alias hh=hstr
-export HSTR_CONFIG=hicolor
-shopt -s histappend
-export HISTCONTROL=ignorespace
+# --- History size and sharing ---
+# Enlarge the history and share it between open terminals by syncing it before every prompt.
 export HISTFILESIZE=10000
 export HISTSIZE=${HISTFILESIZE}
 export PROMPT_COMMAND="history -a; history -n; ${PROMPT_COMMAND}"
-function hstrnotiocsti {
-    { READLINE_LINE="$( { </dev/tty hstr ${READLINE_LINE}; } 2>&1 1>&3 3>&- )"; } 3>&1;
-    READLINE_POINT=${#READLINE_LINE}
-}
-if [[ $- =~ .*i.* ]]; then bind -x '"\C-r": "hstrnotiocsti"'; fi
-export HSTR_TIOCSTI=n
+
+# --- fzf (Ctrl-R history, Ctrl-T files, Alt-C directories) ---
+if command -v fzf >/dev/null 2>&1; then
+    eval "$(fzf --bash)"
+fi
 
 # --- Git prompt ---
 # Find git-prompt.sh on Debian, Command Line Tools or Homebrew and, if found,
