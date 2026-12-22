@@ -4,13 +4,17 @@ This repository contains my configuration files for bash, git and Neovim (LazyVi
 
 ## Setup
 
-Clone the repository anywhere and run the bootstrap script. It symlinks `.bashrc`, `.bash_aliases`, `.bash_logout`, `.gitconfig` and `~/.config/nvim` into place. Files or folders already there are moved to `~/.dotfiles-backup-<timestamp>/` first, and running the script again is safe.
+Clone the repository anywhere and run the bootstrap script. It symlinks `.bashrc`, `.bash_aliases`, `.bash_logout`, `.gitconfig`, `~/.config/nvim` and `~/.cman` into place. Files or folders already there are moved to `~/.dotfiles-backup-<timestamp>/` first, and running the script again is safe.
 
 ```bash
 ./bootstrap.sh
 ```
 
 Because the targets are symlinks, editing a file in the repository or in `~` is the same thing: commit and push from the repository to sync. Anything that depends on the machine (identities, SSH keys) is kept out of the repository.
+
+## Custom manual
+
+`cman --bash` opens the bash shortcuts cheat sheet in `less` from any directory. To add a page, create `docs/cman/<topic>.md` (available as `~/.cman/<topic>.md`) and open it with `cman --<topic>`.
 
 ## Neovim
 

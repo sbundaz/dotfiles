@@ -26,3 +26,5 @@ link "$DOTFILES_DIR/bash/.bash_logout" ~/.bash_logout
 link "$DOTFILES_DIR/git/.gitconfig" ~/.gitconfig
 
 link "$DOTFILES_DIR/nvim" ~/.config/nvim
+
+link "$DOTFILES_DIR/docs/cman" ~/.cman
