@@ -1,10 +1,10 @@
 # dotfiles
 
-This repository contains my configuration files for bash, git and Neovim (LazyVim), shared between macOS and Linux.
+This repository contains my configuration files for bash, git, Neovim (LazyVim) and Ghostty, shared between macOS and Linux.
 
 ## Setup
 
-Clone the repository anywhere and run the bootstrap script. It symlinks `.bashrc`, `.bash_aliases`, `.bash_logout`, `.gitconfig`, `~/.config/nvim` and `~/.cman` into place. Files or folders already there are moved to `~/.dotfiles-backup-<timestamp>/` first, and running the script again is safe.
+Clone the repository anywhere and run the bootstrap script. It symlinks `.bashrc`, `.bash_aliases`, `.bash_logout`, `.gitconfig`, `~/.config/nvim`, `~/.config/ghostty/config` and `~/.cman` into place. Files or folders already there are moved to `~/.dotfiles-backup-<timestamp>/` first, and running the script again is safe.
 
 ```bash
 ./bootstrap.sh
@@ -19,6 +19,10 @@ Because the targets are symlinks, editing a file in the repository or in `~` is 
 ## Neovim
 
 The configuration in `nvim/` is LazyVim. Neovim and `git` must be installed; plugins are installed on first launch. `lazy-lock.json` and `lazyvim.json` are rewritten by plugin updates and `:LazyExtras`, so commit them when they change to keep machines in sync.
+
+## Ghostty
+
+`ghostty/config` holds the appearance settings and keybindings. `super` is Command on macOS. Option+Command+Left/Right switches tabs, and Ctrl+Option+Left/Right moves between side-by-side splits. Reload it with Command+Shift+, on macOS.
 
 ## Personal laptop (Linux)
 

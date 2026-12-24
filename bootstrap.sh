@@ -27,4 +27,6 @@ link "$DOTFILES_DIR/git/.gitconfig" ~/.gitconfig
 
 link "$DOTFILES_DIR/nvim" ~/.config/nvim
 
+link "$DOTFILES_DIR/ghostty/config" ~/.config/ghostty/config
+
 link "$DOTFILES_DIR/docs/cman" ~/.cman
