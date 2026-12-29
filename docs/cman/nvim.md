@@ -1,0 +1,140 @@
+# Neovim shortcuts
+
+In `less`: `/text` search, `n` / `N` next / previous match, `q` quit.
+
+Keys are for Normal mode with LazyVim, `Space` is the leader key, `N` is a number.
+
+## Scroll
+
+| Command                 | Description                                       |
+| ----------------------- | ------------------------------------------------- |
+| `PageUp` / `PageDown`   | Full page up / down                               |
+| `Ctrl+U` / `Ctrl+D`     | Half page up / down                               |
+| `N` + `Up` / `Down`     | Move the cursor `N` lines                         |
+| `Ctrl+Y` / `Ctrl+E`     | Scroll up / down, cursor stays                    |
+| `N Ctrl+Y` / `N Ctrl+E` | Scroll `N` lines up / down                        |
+| `zt` / `zz` / `zb`      | Put the cursor line at top / middle / bottom      |
+
+## Folds
+
+| Command                 | Description                                       |
+| ----------------------- | ------------------------------------------------- |
+| `zM`                    | Close all folds                                   |
+| `zR`                    | Open all folds                                    |
+
+## Move by word and line
+
+| Command                 | Description                                       |
+| ----------------------- | ------------------------------------------------- |
+| `w`                     | Start of next word                                |
+| `e`                     | End of word                                       |
+| `b`                     | Start of previous word                            |
+| `W` / `E` / `B`         | Same, but only spaces separate words              |
+| `0`                     | Start of line                                     |
+| `^`                     | First non-blank character of the line             |
+| `$`                     | End of line                                       |
+| `f(`                    | Jump to next `(`, then `f` next, `F` previous     |
+
+## Jump
+
+| Command                 | Description                                       |
+| ----------------------- | ------------------------------------------------- |
+| `gg`                    | First line                                        |
+| `G`                     | Last line                                         |
+| `NG`                    | Line `N`                                          |
+| `Ctrl+O`                | Previous position in jump history                 |
+| `Ctrl+I`                | Next position in jump history                     |
+| `s` + text              | Seek: jump to any visible text                    |
+| `S`                     | Select a block of text or code                    |
+| `(` / `)`               | Previous / next sentence                          |
+| `{` / `}`               | Previous / next paragraph                         |
+
+## Jump with `[` and `]`
+
+`[` goes backward, `]` goes forward. Lowercase goes to the start, uppercase to the end.
+
+| Command                 | Description                                       |
+| ----------------------- | ------------------------------------------------- |
+| `[f` / `]f`             | Function start (`[F` / `]F` end)                  |
+| `[c` / `]c`             | Class start (`[C` / `]C` end)                     |
+| `[m` / `]m`             | Method start (`[M` / `]M` end)                    |
+| `[%` / `]%`             | Start / end of the enclosing brackets             |
+| `[i` / `]i`             | Start / end of the indentation scope              |
+| `[b` / `]b`             | Previous / next buffer                            |
+| `[B` / `]B`             | Move buffer left / right                          |
+| `]` then `Space`        | Add an empty line below                           |
+
+## Search
+
+| Command                 | Description                                       |
+| ----------------------- | ------------------------------------------------- |
+| `/word` then `Enter`    | Search in the file                                |
+| `n` / `N`               | Next / previous match                             |
+| `Space s b`             | List matching lines with preview                  |
+| `'word`                 | In that list: exact match                         |
+
+## Open files
+
+| Command                 | Description                                       |
+| ----------------------- | ------------------------------------------------- |
+| `Space Space`           | Find files in root directory (also `Space f f`)   |
+| `Space f F`             | Find files in current directory                   |
+| `Tab`                   | In the finder: select multiple files              |
+| `Ctrl+F` / `Ctrl+B`     | Scroll the preview down / up                      |
+
+## File explorer
+
+| Command                 | Description                                       |
+| ----------------------- | ------------------------------------------------- |
+| `Space e`               | Toggle the explorer                               |
+| `N` + `Up` / `Down`     | Move `N` entries                                  |
+| `Ctrl+D` / `Ctrl+U`     | Scroll down / up                                  |
+| `i`                     | Insert mode (filter)                              |
+| `Backspace`             | Go to parent directory                            |
+| `Enter`                 | Open file, open or close folder                   |
+| `Z`                     | Close all folders                                 |
+| `Ctrl+H` / `Ctrl+L`     | Focus left / right window                         |
+| `a`                     | Add file                                          |
+| `r`                     | Rename                                            |
+| `d`                     | Delete                                            |
+| `y` then `p`            | Copy, then paste                                  |
+| `m`                     | Move: type the destination path                   |
+| `Tab` then `m`          | Select files, go to the folder, move them there   |
+
+## Edit
+
+Pattern: `<count><verb><motion>` or `<verb><count><motion>`.
+
+| Command                 | Description                                       |
+| ----------------------- | ------------------------------------------------- |
+| `d` + motion            | Delete from cursor to the motion target           |
+| `c` + motion            | Same as `d`, then enter Insert mode               |
+| `dh` / `dl`             | Delete character on the left / under cursor       |
+| `d^`                    | Delete back to the start of the line              |
+| `dd` / `3dd`            | Delete current line / 3 lines                     |
+| `cc`                    | Replace the whole line                            |
+| `D`                     | Delete to end of line (`d$`)                      |
+| `C`                     | Change to end of line (`c$`)                      |
+| `x`                     | Delete character under cursor (like `Delete`)     |
+| `X`                     | Delete character before cursor (like `Backspace`) |
+| `gU` + motion           | Uppercase (e.g. `gU$`)                            |
+| `gu` + motion           | Lowercase                                         |
+| `u`                     | Undo                                              |
+| `Ctrl+R`                | Redo                                              |
+| `.`                     | Repeat last change                                |
+| `Space c f`             | Format the document                               |
+
+## Repeat an insert
+
+| Command                 | Description                                       |
+| ----------------------- | ------------------------------------------------- |
+| `10i*` then `Esc`       | Insert `*` 10 times                               |
+| `10o` then `Esc`        | Add 10 empty lines                                |
+
+## Macros
+
+| Command                 | Description                                       |
+| ----------------------- | ------------------------------------------------- |
+| `qq`                    | Start recording into register `q`                 |
+| `q`                     | Stop recording                                    |
+| `Q` or `@q`             | Replay the recording                              |

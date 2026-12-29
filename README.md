@@ -14,7 +14,7 @@ Because the targets are symlinks, editing a file in the repository or in `~` is 
 
 ## Custom manual
 
-`cman --bash` opens the bash shortcuts cheat sheet in `less` from any directory. To add a page, create `docs/cman/<topic>.md` (available as `~/.cman/<topic>.md`) and open it with `cman --<topic>`.
+`cman --bash` opens the bash shortcuts cheat sheet in `less` from any directory, and `cman --nvim` the Neovim (LazyVim) one. To add a page, create `docs/cman/<topic>.md` (available as `~/.cman/<topic>.md`) and open it with `cman --<topic>`.
 
 ## Neovim
 
