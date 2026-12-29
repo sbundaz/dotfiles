@@ -64,6 +64,20 @@ Keys are for Normal mode with LazyVim, `Space` is the leader key, `N` is a numbe
 | `[B` / `]B`             | Move buffer left / right                          |
 | `]` then `Space`        | Add an empty line below                           |
 
+## Jumping to Diagnostic
+
+| Command                 | Description                                       |
+| ----------------------- | ------------------------------------------------- |
+| `[e` / `]e`             | Previous / next error                             |
+| `[w` / `]w`             | Previous / next warning                           |
+| `[s` / `]s`             | Previous / next spelling mistake                  |
+
+## Jumping to Git Revisions
+
+| Command                 | Description                                       |
+| ----------------------- | ------------------------------------------------- |
+| `[h` / `]h`             | Previous / next changed block (git hunk)          |
+
 ## Search
 
 | Command                 | Description                                       |
