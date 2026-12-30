@@ -138,6 +138,38 @@ Pattern: `<count><verb><motion>` or `<verb><count><motion>`.
 | `.`                     | Repeat last change                                |
 | `Space c f`             | Format the document                               |
 
+## Text objects
+
+Pattern: `<verb><context><object>`, e.g. `di(`.
+
+After a verb (`d`, `c`, `y`, `gU`) Neovim waits for the target (Operator-Pending mode). There `i` and `a` do not enter Insert mode: `i` (inside) takes the content only, `a` (around) also takes what surrounds it. The cursor can be anywhere inside the object.
+
+| Object                  | Description                                       |
+| ----------------------- | ------------------------------------------------- |
+| `w`                     | Word                                              |
+| `(` / `{`               | Parentheses / braces                              |
+| `"`                     | Quotes                                            |
+| `p`                     | Paragraph                                         |
+| `f` / `c`               | Function / class                                  |
+
+| Command                 | Description                                       |
+| ----------------------- | ------------------------------------------------- |
+| `di(`                   | Empty the parentheses                             |
+| `da(`                   | Delete the parentheses too                        |
+| `ci(`                   | Empty the parentheses and type                    |
+| `di"`                   | Empty the quotes                                  |
+| `ci"`                   | Replace the text in quotes                        |
+| `diw`                   | Delete the word, keep the spaces                  |
+| `daw`                   | Delete the word and one space                     |
+| `gUiw`                  | Uppercase the word                                |
+| `yi{`                   | Copy the content of the braces                    |
+| `dap`                   | Delete the paragraph and the blank line           |
+| `daf`                   | Delete the whole function                         |
+| `cif`                   | Rewrite the function body                         |
+| `dac`                   | Delete the whole class                            |
+
+`dw` deletes from the cursor to the next word, `diw` deletes the whole word.
+
 ## Repeat an insert
 
 | Command                 | Description                                       |
