@@ -148,7 +148,10 @@ After a verb (`d`, `c`, `y`, `gU`) Neovim waits for the target (Operator-Pending
 | ----------------------- | ------------------------------------------------- |
 | `w`                     | Word                                              |
 | `(` / `{`               | Parentheses / braces                              |
+| `b`                     | Any brackets: `()`, `[]` or `{}`                  |
 | `"`                     | Quotes                                            |
+| `q`                     | Any quotes: double, single or backtick            |
+| `s`                     | Sentence                                          |
 | `p`                     | Paragraph                                         |
 | `f` / `c`               | Function / class                                  |
 
@@ -157,12 +160,17 @@ After a verb (`d`, `c`, `y`, `gU`) Neovim waits for the target (Operator-Pending
 | `di(`                   | Empty the parentheses                             |
 | `da(`                   | Delete the parentheses too                        |
 | `ci(`                   | Empty the parentheses and type                    |
+| `cib`                   | Replace the text in any type of brackets          |
 | `di"`                   | Empty the quotes                                  |
 | `ci"`                   | Replace the text in quotes                        |
+| `ciq`                   | Replace the text in any type of quotes            |
 | `diw`                   | Delete the word, keep the spaces                  |
 | `daw`                   | Delete the word and one space                     |
 | `gUiw`                  | Uppercase the word                                |
 | `yi{`                   | Copy the content of the braces                    |
+| `dis`                   | Delete the sentence, keep the spaces              |
+| `das`                   | Delete the sentence and the space after it        |
+| `dip`                   | Delete the paragraph, keep the blank line         |
 | `dap`                   | Delete the paragraph and the blank line           |
 | `daf`                   | Delete the whole function                         |
 | `cif`                   | Rewrite the function body                         |
