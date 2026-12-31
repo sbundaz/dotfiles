@@ -178,6 +178,32 @@ After a verb (`d`, `c`, `y`, `gU`) Neovim waits for the target (Operator-Pending
 
 `dw` deletes from the cursor to the next word, `diw` deletes the whole word.
 
+## Visual selection
+
+`v` starts a selection: move to extend it, then type the verb. `Esc` cancels.
+
+| Command                 | Description                                       |
+| ----------------------- | ------------------------------------------------- |
+| `v` + `e` then `d`      | Select to the end of the word and delete          |
+| `v` + `$` then `y`      | Select to the end of the line and copy            |
+| `V` + `Down` then `d`   | Select two whole lines and delete                 |
+| `viw` then `gU`         | Select the word and uppercase it                  |
+| `vi(` then `c`          | Select inside the parentheses and replace         |
+| `viw` then `gsa)`       | Select the word and add `()` around it            |
+
+## Surrounding Pair
+
+Requires `mini.surround`: in `:LazyExtras` enable `coding.mini-surround`.
+
+| Command                 | Description                                       |
+| ----------------------- | ------------------------------------------------- |
+| `gsaiw(`                | Add `( )` around the word, spaces inside          |
+| `gsaiw)`                | Add `()` around the word, no spaces inside        |
+| `gsd(`                  | Delete the `()` and the spaces inside             |
+| `gsdb`                  | Delete any type of brackets: `()`, `[]` or `{}`   |
+| `gsr"'`                 | Replace `"` with `'`                              |
+| `%`                     | Jump to the matching bracket, and back            |
+
 ## Repeat an insert
 
 | Command                 | Description                                       |
